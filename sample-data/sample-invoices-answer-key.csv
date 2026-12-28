@@ -1,0 +1,101 @@
+File,Upload folder,Expected result,Why,Supplier,Invoice Number,Invoice Date,Due Date,Currency,Subtotal,Tax,Total
+invoice-001.pdf,1-Start-with-one,Added,,Palmgrove Office Supplies Ltd,INV-02600,2026-11-05,2026-11-19,NGN,85500.00,6412.50,91912.50
+invoice-002.pdf,2-Then-these-10,Added,,Zuma Ridge Logistics Ltd,ZUM/26/102,2026-12-10,2027-01-09,NGN,248000.00,18600.00,266600.00
+invoice-003.pdf,2-Then-these-10,Added,,Bluewave Internet Services Ltd,2026-0303,2026-10-07,2026-10-21,NGN,184000.00,13800.00,197800.00
+invoice-004.pdf,2-Then-these-10,Added,,Harmattan Power Solutions Ltd,7004,2026-10-21,2026-11-20,NGN,226600.00,16995.00,243595.00
+invoice-005.pdf,2-Then-these-10,Added,,Oakfield Catering Services,INV-02604,2026-11-21,2026-12-05,NGN,132000.00,9900.00,141900.00
+invoice-006.pdf,2-Then-these-10,Skipped as duplicate,"Same invoice as invoice-002.pdf, different layout",ZUMA RIDGE LOGISTICS LIMITED,ZUM/26/102,2026-12-10,2027-01-09,NGN,248000.00,18600.00,266600.00
+invoice-007.pdf,2-Then-these-10,Added,,Coral Bay Cleaning Co,2026-0307,2026-10-17,2026-11-16,NGN,129000.00,9675.00,138675.00
+invoice-008.pdf,2-Then-these-10,"Added, needs review",Scanned image with no readable text. All details should be blank,,,,,,,,
+invoice-009.pdf,2-Then-these-10,Added,,Delta Crown Engineering Ltd,INV-02608,2026-11-05,2026-11-19,NGN,597000.00,44775.00,641775.00
+invoice-010.pdf,2-Then-these-10,"Added, needs review",No invoice number on it,Unity Star Stationers,,2026-09-14,2026-10-14,NGN,575200.00,43140.00,618340.00
+invoice-011.pdf,2-Then-these-10,Added,,Northlight Cloud Hosting Inc,2026-0311,2026-11-20,2026-12-20,USD,202.50,,202.50
+invoice-012.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7012,2026-10-26,2026-11-09,GBP,3200.00,640.00,3840.00
+invoice-013.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02612,2026-10-29,2026-11-28,NGN,384000.00,28800.00,412800.00
+invoice-014.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/114,2026-11-05,2026-12-05,NGN,1688000.00,126600.00,1814600.00
+invoice-015.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0315,2026-10-29,2026-11-12,NGN,315000.00,23625.00,338625.00
+invoice-016.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7016,2026-10-25,2026-11-24,NGN,1063450.00,79758.75,1143208.75
+invoice-017.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02616,2026-11-03,2026-12-03,NGN,12000.00,900.00,12900.00
+invoice-018.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/118,2026-12-19,2027-01-18,NGN,132000.00,9900.00,141900.00
+invoice-019.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0319,2026-09-12,2026-09-26,NGN,95000.00,7125.00,102125.00
+invoice-020.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7020,2026-11-19,2026-12-03,NGN,348000.00,26100.00,374100.00
+invoice-021.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02620,2026-11-28,2026-12-12,NGN,1138000.00,85350.00,1223350.00
+invoice-022.pdf,3-Then-the-rest,Added,,Unity Star Stationers,UNI/26/122,2026-10-08,2026-10-22,NGN,578400.00,43380.00,621780.00
+invoice-023.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0323,2026-11-04,2026-12-04,USD,567.00,,567.00
+invoice-024.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7024,2026-09-14,2026-10-14,GBP,1775.00,355.00,2130.00
+invoice-025.pdf,3-Then-the-rest,Skipped as duplicate,"Same invoice as invoice-014.pdf, different layout",ZUMA RIDGE LOGISTICS LIMITED,ZUM/26/114,2026-11-05,2026-12-05,NGN,1688000.00,126600.00,1814600.00
+invoice-026.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/126,2026-10-12,2026-11-11,NGN,1540000.00,115500.00,1655500.00
+invoice-027.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0327,2026-11-13,2026-11-27,NGN,400000.00,30000.00,430000.00
+invoice-028.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7028,2026-10-26,2026-11-25,NGN,530000.00,39750.00,569750.00
+invoice-029.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02628,2026-09-09,2026-10-09,NGN,72000.00,5400.00,77400.00
+invoice-030.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/130,2026-09-23,2026-10-07,NGN,121000.00,9075.00,130075.00
+invoice-031.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0331,2026-12-01,2026-12-15,NGN,856500.00,64237.50,920737.50
+invoice-032.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7032,2026-09-21,2026-10-05,NGN,290000.00,21750.00,311750.00
+invoice-033.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02632,2026-10-20,2026-11-19,NGN,422000.00,31650.00,453650.00
+invoice-034.pdf,3-Then-the-rest,Added,,Unity Star Stationers,UNI/26/134,2026-10-04,2026-11-03,NGN,96000.00,7200.00,103200.00
+invoice-035.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0335,2026-10-12,2026-11-11,USD,398.00,,398.00
+invoice-036.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7036,2026-09-30,2026-10-14,GBP,1180.00,236.00,1416.00
+invoice-037.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02636,2026-10-13,2026-11-12,NGN,46200.00,3465.00,49665.00
+invoice-038.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/138,2026-11-11,2026-11-25,NGN,1067000.00,80025.00,1147025.00
+invoice-039.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0339,2026-10-06,2026-10-20,NGN,144000.00,10800.00,154800.00
+invoice-040.pdf,3-Then-the-rest,Skipped as duplicate,Exact copy of invoice-030.pdf,Meridian Print House Ltd,MER/26/130,2026-09-23,2026-10-07,NGN,121000.00,9075.00,130075.00
+invoice-041.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02640,2026-12-07,2027-01-06,NGN,2400.00,180.00,2580.00
+invoice-042.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/142,2026-10-11,2026-10-25,NGN,297000.00,22275.00,319275.00
+invoice-043.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0343,2026-12-20,2027-01-19,NGN,575000.00,43125.00,618125.00
+invoice-044.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7044,2026-09-03,2026-10-03,NGN,261000.00,19575.00,280575.00
+invoice-045.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02644,2026-10-11,2026-11-10,NGN,630000.00,47250.00,677250.00
+invoice-046.pdf,3-Then-the-rest,Added,,Unity Star Stationers,UNI/26/146,2026-11-16,2026-12-16,NGN,305600.00,22920.00,328520.00
+invoice-047.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0347,2026-10-20,2026-11-19,USD,717.00,,717.00
+invoice-048.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7048,2026-11-28,2026-12-28,GBP,1560.00,312.00,1872.00
+invoice-049.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02648,2026-11-09,2026-12-09,NGN,640500.00,48037.50,688537.50
+invoice-050.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/150,2026-12-02,2026-12-16,NGN,62000.00,4650.00,66650.00
+invoice-051.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0351,2026-09-16,2026-09-30,NGN,24000.00,1800.00,25800.00
+invoice-052.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7052,2026-11-16,2026-12-16,NGN,795000.00,59625.00,854625.00
+invoice-053.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02652,2026-09-17,2026-10-17,NGN,92000.00,6900.00,98900.00
+invoice-054.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/154,2026-11-24,2026-12-08,NGN,360000.00,27000.00,387000.00
+invoice-055.pdf,3-Then-the-rest,"Added, needs review",Date 05/11/2026 could be read two ways,Coral Bay Cleaning Co,2026-0355,2026-11-05,2026-12-05,NGN,120000.00,9000.00,129000.00
+invoice-056.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7056,2026-10-06,2026-11-05,NGN,203000.00,15225.00,218225.00
+invoice-057.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02656,2026-11-15,2026-11-29,NGN,561000.00,42075.00,603075.00
+invoice-058.pdf,3-Then-the-rest,Added,,Unity Star Stationers,UNI/26/158,2026-11-23,2026-12-23,NGN,5600.00,420.00,6020.00
+invoice-059.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0359,2026-11-20,2026-12-04,USD,174.50,,174.50
+invoice-060.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7060,2026-11-30,2026-12-30,GBP,1220.00,244.00,1464.00
+invoice-061.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02660,2026-10-16,2026-11-15,NGN,314000.00,23550.00,337550.00
+invoice-062.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/162,2026-09-20,2026-10-20,NGN,1738000.00,130350.00,1868350.00
+invoice-063.pdf,3-Then-the-rest,"Added, needs review",Scanned image with no readable text. All details should be blank,,,,,,,,
+invoice-064.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7064,2026-09-11,2026-10-11,NGN,530000.00,39750.00,569750.00
+invoice-065.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02664,2026-12-04,2026-12-18,NGN,117600.00,8820.00,126420.00
+invoice-066.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/166,2026-12-18,2027-01-17,NGN,104000.00,7800.00,111800.00
+invoice-067.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0367,2026-09-19,2026-10-19,NGN,378000.00,28350.00,406350.00
+invoice-068.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7068,2026-09-21,2026-10-21,NGN,348000.00,26100.00,374100.00
+invoice-069.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02668,2026-10-20,2026-11-03,NGN,386000.00,28950.00,414950.00
+invoice-070.pdf,3-Then-the-rest,"Added, needs review",No total on it,Unity Star Stationers,UNI/26/170,2026-09-22,2026-10-06,NGN,413600.00,31020.00,
+invoice-071.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0371,2026-09-21,2026-10-05,USD,49.00,,49.00
+invoice-072.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7072,2026-12-17,2027-01-16,GBP,95.00,19.00,114.00
+invoice-073.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02672,2026-09-28,2026-10-12,NGN,47500.00,3562.50,51062.50
+invoice-074.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/174,2026-09-14,2026-09-28,NGN,1365000.00,102375.00,1467375.00
+invoice-075.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0375,2026-10-15,2026-11-14,NGN,106500.00,7987.50,114487.50
+invoice-076.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7076,2026-11-14,2026-12-14,NGN,1282000.00,96150.00,1378150.00
+invoice-077.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02676,2026-12-13,2027-01-12,NGN,7600.00,570.00,8170.00
+invoice-078.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/178,2026-10-26,2026-11-25,NGN,180000.00,13500.00,193500.00
+invoice-079.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0379,2026-09-23,2026-10-07,NGN,435500.00,32662.50,468162.50
+invoice-080.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7080,2026-12-16,2027-01-15,NGN,667000.00,50025.00,717025.00
+invoice-081.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02680,2026-12-05,2026-12-19,NGN,840000.00,63000.00,903000.00
+invoice-082.pdf,3-Then-the-rest,Skipped as duplicate,"Same number as invoice-075.pdf but a different total, so the email should warn you",Bluewave Internet Services Ltd,2026-0375,2026-10-15,2026-11-14,NGN,111500.00,8362.50,119862.50
+invoice-083.pdf,3-Then-the-rest,Added,,Northlight Cloud Hosting Inc,2026-0383,2026-09-19,2026-10-03,USD,251.50,,251.50
+invoice-084.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7084,2026-09-03,2026-10-03,GBP,1900.00,380.00,2280.00
+invoice-085.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02684,2026-09-08,2026-10-08,NGN,768700.00,57652.50,826352.50
+invoice-086.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/186,2026-11-14,2026-12-14,NGN,1390000.00,104250.00,1494250.00
+invoice-087.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0387,2026-12-06,2026-12-20,NGN,19500.00,1462.50,20962.50
+invoice-088.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7088,2026-11-05,2026-12-05,NGN,1138600.00,85395.00,1223995.00
+invoice-089.pdf,3-Then-the-rest,Added,,Oakfield Catering Services,INV-02688,2026-11-08,2026-11-22,NGN,147200.00,11040.00,158240.00
+invoice-090.pdf,3-Then-the-rest,Added,,Meridian Print House Ltd,MER/26/190,2026-09-29,2026-10-29,NGN,66000.00,4950.00,70950.00
+invoice-091.pdf,3-Then-the-rest,Added,,Coral Bay Cleaning Co,2026-0391,2026-09-22,2026-10-22,NGN,236500.00,17737.50,254237.50
+invoice-092.pdf,3-Then-the-rest,Added,,Savanna Security Services Ltd,7092,2026-09-14,2026-09-28,NGN,116000.00,8700.00,124700.00
+invoice-093.pdf,3-Then-the-rest,Added,,Delta Crown Engineering Ltd,INV-02692,2026-10-31,2026-11-30,NGN,596000.00,44700.00,640700.00
+invoice-094.pdf,3-Then-the-rest,Added,,Unity Star Stationers,UNI/26/194,2026-10-03,2026-11-02,NGN,364800.00,27360.00,392160.00
+invoice-095.pdf,3-Then-the-rest,Skipped as duplicate,"Same invoice as invoice-088.pdf, different layout",HARMATTAN POWER SOLUTIONS LIMITED,7088,2026-11-05,2026-12-05,NGN,1138600.00,85395.00,1223995.00
+invoice-096.pdf,3-Then-the-rest,Added,,Cedar & Pine Design Studio,7096,2026-10-06,2026-11-05,GBP,1045.00,209.00,1254.00
+invoice-097.pdf,3-Then-the-rest,Added,,Palmgrove Office Supplies Ltd,INV-02696,2026-12-02,2027-01-01,NGN,683000.00,51225.00,734225.00
+invoice-098.pdf,3-Then-the-rest,Added,,Zuma Ridge Logistics Ltd,ZUM/26/198,2026-10-11,2026-11-10,NGN,1726000.00,129450.00,1855450.00
+invoice-099.pdf,3-Then-the-rest,Added,,Bluewave Internet Services Ltd,2026-0399,2026-11-07,2026-12-07,NGN,230000.00,17250.00,247250.00
+invoice-100.pdf,3-Then-the-rest,Added,,Harmattan Power Solutions Ltd,7100,2026-10-25,2026-11-08,NGN,830600.00,62295.00,892895.00

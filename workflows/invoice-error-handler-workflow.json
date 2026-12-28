@@ -1,0 +1,540 @@
+{
+  "name": "Invoice Processing - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1a2b3c4d-0000-4000-8000-000000000101",
+      "name": "Workflow Failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const e = $input.first().json;\nconst err = e.execution?.error ?? e.trigger?.error ?? {};\nconst step = e.execution?.lastNodeExecuted ?? err.node?.name ?? 'Starting the workflow';\nconst message = String(err.message ?? 'No details were given').slice(0, 1000);\nreturn [{ json: {\n  workflow: e.workflow?.name ?? 'Unknown workflow',\n  failed_step: step,\n  message,\n  details: String(err.description ?? '').slice(0, 1000),\n  execution_id: String(e.execution?.id ?? ''),\n  link: e.execution?.url ?? '',\n  signature: (step + '|' + message).slice(0, 300),\n} }];\n"
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000102",
+      "name": "Describe Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoice_file_log"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "execution_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.execution_id }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "processing"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "failed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000103",
+      "name": "Release Files for Retry",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "invoice_error_log",
+        "columns": {
+          "column": [
+            {
+              "name": "signature",
+              "type": "string"
+            },
+            {
+              "name": "workflow",
+              "type": "string"
+            },
+            {
+              "name": "failed_step",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "files",
+              "type": "string"
+            },
+            {
+              "name": "execution_id",
+              "type": "string"
+            },
+            {
+              "name": "emailed",
+              "type": "string"
+            },
+            {
+              "name": "time_ms",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000104",
+      "name": "Create Error Log",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoice_error_log"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "emailed",
+              "condition": "eq",
+              "keyValue": "yes"
+            },
+            {
+              "keyName": "signature",
+              "condition": "eq",
+              "keyValue": "={{ $('Describe Error').first().json.signature }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000105",
+      "name": "Get Past Errors",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const e = $('Describe Error').first().json;\nconst files = $('Release Files for Retry').all().map(i => i.json).filter(r => r.kind === 'file');\nconst LAST_ATTEMPT = 5;\nconst gaveUp = files.filter(r => Number(r.attempt) >= LAST_ATTEMPT);\nconst recent = $input.all().some(i => Date.now() - Number(i.json.time_ms || 0) < 6 * 60 * 60 * 1000);\n\nconst help = {\n  'Email Billing Team': 'The invoice may already be saved in the sheet, but the billing email was not sent. It is sent when the file is tried again. Check that Gmail is still connected.',\n  'Email Duplicate Skipped': 'The invoice was skipped as a duplicate, but the billing team may not have been told.',\n  'Needs Connecting?': 'Instant notifications are not connected. New files are still picked up by the 5-minute check.',\n  'Ask Drive to Notify n8n': 'Instant notifications are not connected. New files are still picked up by the 5-minute check.',\n}[e.failed_step] ?? 'Check that the account used in this step is still connected.';\n\nconst names = list => list.map(r => '- ' + r.file_name + ' (attempt ' + r.attempt + ' of ' + LAST_ATTEMPT + ')').join('\\n');\nconst retrying = files.filter(r => !gaveUp.includes(r));\nconst body = [\n  'The workflow \"' + e.workflow + '\" stopped with an error.', '',\n  'Failed step: ' + e.failed_step,\n  'Error: ' + e.message,\n  e.details ? 'Details: ' + e.details : '',\n  'Time: ' + $now.setZone('Africa/Lagos').toFormat('yyyy-MM-dd HH:mm'), '',\n  'What to check: ' + help, '',\n  retrying.length ? 'These files will be tried again automatically:\\n' + names(retrying) + '\\n' : '',\n  gaveUp.length ? 'These files will NOT be tried again. Fix the problem, then upload them again:\\n' + names(gaveUp) + '\\n' : '',\n  e.link ? 'Open the failed run: ' + e.link : '',\n].filter((line, i, all) => line !== '' || all[i - 1] !== '').join('\\n');\n\nreturn [{ json: { ...e, files: files.map(r => r.file_name).join(', '),\n  send: !recent || gaveUp.length > 0,\n  subject: (gaveUp.length ? 'Action needed: ' : '') + 'Invoice workflow error at \"' + e.failed_step + '\"', body } }];\n"
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000106",
+      "name": "Prepare Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoice_error_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "signature": "={{ $json.signature }}",
+            "workflow": "={{ $json.workflow }}",
+            "failed_step": "={{ $json.failed_step }}",
+            "message": "={{ $json.message }}",
+            "files": "={{ $json.files }}",
+            "execution_id": "={{ $json.execution_id }}",
+            "emailed": "no",
+            "time_ms": "={{ Date.now() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "signature",
+              "displayName": "signature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "failed_step",
+              "displayName": "failed_step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "files",
+              "displayName": "files",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "emailed",
+              "displayName": "emailed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "time_ms",
+              "displayName": "time_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000107",
+      "name": "Save Error",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "send-1",
+              "leftValue": "={{ $('Prepare Alert').first().json.send }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000108",
+      "name": "Send Alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "REPLACE_WITH_YOUR_EMAIL",
+        "subject": "={{ $('Prepare Alert').first().json.subject }}",
+        "emailType": "text",
+        "message": "={{ $('Prepare Alert').first().json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000109",
+      "name": "Email Error Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1760,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoice_error_log"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Save Error').first().json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "emailed": "yes"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "emailed",
+              "displayName": "emailed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000110",
+      "name": "Mark as Emailed",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 560,
+        "height": 220,
+        "content": "## Setup\n1. **Email Error Alert**: connect Gmail, enter your own email in \"To\"\n2. Save (and publish, if n8n asks)\n3. In the invoice workflow, open Settings and choose this as the Error workflow\n\nThe same error is emailed at most once every 6 hours. Every error is kept in the invoice_error_log data table."
+      },
+      "id": "1a2b3c4d-0000-4000-8000-000000000111",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -280
+      ]
+    }
+  ],
+  "connections": {
+    "Workflow Failed": {
+      "main": [
+        [
+          {
+            "node": "Describe Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe Error": {
+      "main": [
+        [
+          {
+            "node": "Release Files for Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Release Files for Retry": {
+      "main": [
+        [
+          {
+            "node": "Create Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Error Log": {
+      "main": [
+        [
+          {
+            "node": "Get Past Errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Past Errors": {
+      "main": [
+        [
+          {
+            "node": "Prepare Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Alert": {
+      "main": [
+        [
+          {
+            "node": "Save Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Error": {
+      "main": [
+        [
+          {
+            "node": "Send Alert?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Alert?": {
+      "main": [
+        [
+          {
+            "node": "Email Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Error Alert": {
+      "main": [
+        [
+          {
+            "node": "Mark as Emailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Lagos"
+  },
+  "pinData": {}
+}
