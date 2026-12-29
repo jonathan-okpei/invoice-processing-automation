@@ -136,6 +136,28 @@ Ten of them were made difficult on purpose: 5 duplicates, and 5 with problems su
 
 The invoices, and the expected result for each one, are in the [`sample-data`](sample-data) folder.
 
+## Screenshots
+
+**The workflow in n8n**
+
+![The full invoice workflow in n8n](images/n8n-workflow.png.png)
+
+**The error workflow in n8n**
+
+![The full error workflow in n8n](images/error-workflow.png)
+
+**Invoices saved in Google Sheets**
+
+![Google Sheet filled with extracted invoice details](images/google-sheet-results.png.png)
+
+**Email sent when an invoice is processed**
+
+![Email telling the billing team an invoice was processed](images/email-processed.png.png)
+
+**Email sent when a duplicate is skipped**
+
+![Email explaining that a duplicate invoice was skipped](images/email-duplicate.png.png)
+
 ## The tools used
 
 | Tool | Its job here |
